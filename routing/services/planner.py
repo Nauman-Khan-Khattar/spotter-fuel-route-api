@@ -3,6 +3,7 @@
 import hashlib
 import json
 import time
+from urllib.parse import urlparse
 
 from django.conf import settings
 from django.core.cache import cache
@@ -129,7 +130,7 @@ def plan_trip(start_text, finish_text, start_fuel=None, corridor_miles=None,
         "map": {"type": "FeatureCollection", "features": features},
         "meta": {
             "external_api_calls": counter["external_api_calls"],
-            "routing_provider": "OSRM (router.project-osrm.org)",
+            "routing_provider": f"OSRM ({urlparse(cfg['OSRM_BASE_URL']).netloc})",
             "optimise_ms": round((time.perf_counter() - t_route) * 1000, 1),
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 1),
             "cached": False,
