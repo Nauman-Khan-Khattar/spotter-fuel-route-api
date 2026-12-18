@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+db.sqlite3
+data/us_cities.csv
+.env
+.DS_Store
